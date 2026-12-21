@@ -1,0 +1,1216 @@
+{
+  "release": "",
+  "server": "https://tx.hl7europe.eu/r4",
+  "software": {
+    "name": "FHIRsmith",
+    "version": "1.1.2",
+    "releaseDate": "2026-12-07"
+  },
+  "edition": {
+    "fhirsmith": "ghcr.io/healthintersections/fhirsmith:0.18.0",
+    "caddy": "caddy:2",
+    "caddyfile": "27486e775ed9",
+    "library": [
+      "internal:lang",
+      "internal:country",
+      "internal:currency",
+      "internal:mimetypes",
+      "ucum:data/terminology-cache/ucum-essence-2.2.xml",
+      "loinc:loinc-2.81-b.db",
+      "unii:unii_20240622.db",
+      "npm:hl7.eu.terminology.common#0.4.0",
+      "npm:hl7.eu.terminology.ehdsi#0.2.0",
+      "npm:hl7.terminology.r4",
+      "npm:fhir.tx.support.r4",
+      "npm:ihe.formatcode.fhir",
+      "npm:hl7.fhir.uv.ips#2.0.0",
+      "npm:hl7.fhir.uv.ips#1.1.0",
+      "npm:fhir.dicom"
+    ]
+  },
+  "date": "2026-12-21T12:49:17.367Z",
+  "commit": "36829f28d9ff258c741677ea6c216cf1d64d3067",
+  "run": "https://github.com/hl7-eu/tx.hl7europe.eu/actions/runs/50803802037",
+  "result": "FAILURE",
+  "totals": {
+    "cases": 24,
+    "passed": 22,
+    "failed": 2,
+    "undefined": 0,
+    "suiteErrors": 0,
+    "untestedSources": 0
+  },
+  "coverage": [
+    {
+      "source": "internal:lang",
+      "tested": true,
+      "features": [
+        "code-systems.feature"
+      ]
+    },
+    {
+      "source": "internal:country",
+      "tested": true,
+      "features": [
+        "code-systems.feature"
+      ]
+    },
+    {
+      "source": "internal:currency",
+      "tested": true,
+      "features": [
+        "code-systems.feature"
+      ]
+    },
+    {
+      "source": "internal:mimetypes",
+      "tested": true,
+      "features": [
+        "code-systems.feature"
+      ]
+    },
+    {
+      "source": "ucum:data/terminology-cache/ucum-essence-2.2.xml",
+      "tested": true,
+      "features": [
+        "code-systems.feature"
+      ]
+    },
+    {
+      "source": "loinc:loinc-2.81-b.db",
+      "tested": true,
+      "features": [
+        "code-systems.feature"
+      ]
+    },
+    {
+      "source": "unii:unii_20240622.db",
+      "tested": true,
+      "features": [
+        "code-systems.feature"
+      ]
+    },
+    {
+      "source": "npm:hl7.eu.terminology.common#0.4.0",
+      "tested": true,
+      "features": [
+        "hl7.eu.terminology.common.feature"
+      ]
+    },
+    {
+      "source": "npm:hl7.eu.terminology.ehdsi#0.2.0",
+      "tested": true,
+      "features": [
+        "hl7.eu.terminology.ehdsi.feature"
+      ]
+    },
+    {
+      "source": "npm:hl7.terminology.r4",
+      "tested": true,
+      "features": [
+        "hl7-support-packages.feature"
+      ]
+    },
+    {
+      "source": "npm:fhir.tx.support.r4",
+      "tested": true,
+      "features": [
+        "hl7-support-packages.feature"
+      ]
+    },
+    {
+      "source": "npm:ihe.formatcode.fhir",
+      "tested": true,
+      "features": [
+        "hl7-support-packages.feature"
+      ]
+    },
+    {
+      "source": "npm:hl7.fhir.uv.ips#2.0.0",
+      "tested": true,
+      "features": [
+        "hl7.fhir.uv.ips.feature"
+      ]
+    },
+    {
+      "source": "npm:hl7.fhir.uv.ips#1.1.0",
+      "tested": true,
+      "features": [
+        "hl7.fhir.uv.ips.feature"
+      ]
+    },
+    {
+      "source": "npm:fhir.dicom",
+      "tested": true,
+      "features": [
+        "hl7-support-packages.feature"
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "feature": "code-systems.feature",
+      "name": "Built-in and file-based code systems are served",
+      "tags": [
+        "library:internal:lang",
+        "library:internal:country",
+        "library:internal:currency",
+        "library:internal:mimetypes",
+        "library:ucum:data/terminology-cache/ucum-essence-2.2.xml",
+        "library:loinc:loinc-2.81-b.db",
+        "library:unii:unii_20240622.db"
+      ],
+      "cases": [
+        {
+          "id": "internal-lang-bcp-47-language-codes-are-served",
+          "name": "internal-lang BCP 47 language codes are served",
+          "session": "ead50acb-38bc-45ef-9da5-19d4d041e1a9",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:23",
+          "endTime": "21/12/2026 12:48:26",
+          "gherkin": "Scenario: internal-lang BCP 47 language codes are served\n  When Client validates a code against the code system on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"urn:ietf:bcp:47\" },\n        { \"name\": \"code\", \"valueCode\": \"pt-PT\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:23] INFO  - Starting session",
+            "[2026-12-21 12:48:25] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/internal-lang-bcp-47-language-codes-are-served.xml"
+        },
+        {
+          "id": "internal-country-iso-3166-country-codes-are-served",
+          "name": "internal-country ISO 3166 country codes are served",
+          "session": "89f56b19-638d-41a5-b439-01d6e00e998a",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:27",
+          "endTime": "21/12/2026 12:48:29",
+          "gherkin": "Scenario: internal-country ISO 3166 country codes are served\n  When Client validates a code against the code system on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"urn:iso:std:iso:3166\" },\n        { \"name\": \"code\", \"valueCode\": \"BE\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:27] INFO  - Starting session",
+            "[2026-12-21 12:48:28] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/internal-country-iso-3166-country-codes-are-served.xml"
+        },
+        {
+          "id": "internal-currency-iso-4217-currency-codes-are-served",
+          "name": "internal-currency ISO 4217 currency codes are served",
+          "session": "d1cdfdf4-909c-407f-8548-1056b51ec6cf",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:30",
+          "endTime": "21/12/2026 12:48:31",
+          "gherkin": "Scenario: internal-currency ISO 4217 currency codes are served\n  When Client validates a code against the code system on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"urn:iso:std:iso:4217\" },\n        { \"name\": \"code\", \"valueCode\": \"EUR\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:29] INFO  - Starting session",
+            "[2026-12-21 12:48:31] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/internal-currency-iso-4217-currency-codes-are-served.xml"
+        },
+        {
+          "id": "internal-mimetypes-mime-types-are-served",
+          "name": "internal-mimetypes MIME types are served",
+          "session": "0f2718a6-3d95-4027-9370-c902277522b6",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:32",
+          "endTime": "21/12/2026 12:48:33",
+          "gherkin": "Scenario: internal-mimetypes MIME types are served\n  When Client validates a code against the code system on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"urn:ietf:bcp:13\" },\n        { \"name\": \"code\", \"valueCode\": \"application/fhir+json\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:31] INFO  - Starting session",
+            "[2026-12-21 12:48:32] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/internal-mimetypes-mime-types-are-served.xml"
+        },
+        {
+          "id": "ucum-ucum-2-2-is-served",
+          "name": "ucum UCUM 2.2 is served",
+          "session": "5732511f-43fb-46f6-ae34-2d86f040f711",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:34",
+          "endTime": "21/12/2026 12:48:35",
+          "gherkin": "Scenario: ucum UCUM 2.2 is served\n  When Client validates a code against the code system on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://unitsofmeasure.org\" },\n        { \"name\": \"code\", \"valueCode\": \"mg/dL\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true and parameter.where(name = 'version').value = '2.2'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true and parameter.where(name = 'version').value = '2.2'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true and parameter.where(name = 'version').value = '2.2'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:33] INFO  - Starting session",
+            "[2026-12-21 12:48:35] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/ucum-ucum-2-2-is-served.xml"
+        },
+        {
+          "id": "loinc-loinc-2-81-is-served",
+          "name": "loinc LOINC 2.81 is served",
+          "session": "d19ed7ec-7b66-487b-a6a1-dde3b3d4584b",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:36",
+          "endTime": "21/12/2026 12:48:37",
+          "gherkin": "Scenario: loinc LOINC 2.81 is served\n  When Client looks up a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"system\", \"valueUri\": \"http://loinc.org\" },\n        { \"name\": \"code\", \"valueCode\": \"8867-4\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'version').value = '2.81' and parameter.where(name = 'display').value = 'Heart rate'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$lookup",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'version').value = '2.81' and parameter.where(name = 'display').value = 'Heart rate'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'version').value = '2.81' and parameter.where(name = 'display').value = 'Heart rate'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:36] INFO  - Starting session",
+            "[2026-12-21 12:48:37] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/loinc-loinc-2-81-is-served.xml"
+        },
+        {
+          "id": "unii-unii-of-2024-06-22-is-served",
+          "name": "unii UNII of 2024-06-22 is served",
+          "session": "b8e345bf-c49f-4ff2-a5bb-85dc1d4999ee",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:38",
+          "endTime": "21/12/2026 12:48:39",
+          "gherkin": "Scenario: unii UNII of 2024-06-22 is served\n  When Client looks up a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"system\", \"valueUri\": \"http://fdasis.nlm.nih.gov\" },\n        { \"name\": \"code\", \"valueCode\": \"362O9ITL9D\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'version').value = '2024-06-22'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$lookup",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'version').value = '2024-06-22'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'version').value = '2024-06-22'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:38] INFO  - Starting session",
+            "[2026-12-21 12:48:39] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/unii-unii-of-2024-06-22-is-served.xml"
+        }
+      ],
+      "id": "built-in-and-file-based-code-systems-are-served"
+    },
+    {
+      "feature": "hl7-support-packages.feature",
+      "name": "Unversioned support packages are served",
+      "tags": [
+        "library:npm:hl7.terminology.r4",
+        "library:npm:fhir.tx.support.r4",
+        "library:npm:ihe.formatcode.fhir",
+        "library:npm:fhir.dicom"
+      ],
+      "cases": [
+        {
+          "id": "tho-vs-validate-a-code-is-valid-in-a-tho-value-set",
+          "name": "tho-vs-validate A code is valid in a THO value set",
+          "session": "7d4dec88-06d9-46bd-915f-f2d5133f9d8f",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:41",
+          "endTime": "21/12/2026 12:48:42",
+          "gherkin": "@package:hl7.terminology.r4\nScenario: tho-vs-validate A code is valid in a THO value set\n  When Client validates a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://terminology.hl7.org/ValueSet/v3-NullFlavor\" },\n        { \"name\": \"system\", \"valueUri\": \"http://terminology.hl7.org/CodeSystem/v3-NullFlavor\" },\n        { \"name\": \"code\", \"valueCode\": \"UNK\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /ValueSet/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:40] INFO  - Starting session",
+            "[2026-12-21 12:48:41] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/tho-vs-validate-a-code-is-valid-in-a-tho-value-set.xml"
+        },
+        {
+          "id": "tx-support-cs-lookup-the-tx-support-designation-usage-code-system-is-served",
+          "name": "tx-support-cs-lookup The tx.support designation-usage code system is served",
+          "session": "c095bc89-a59f-4bb2-8883-37c634597b6c",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:43",
+          "endTime": "21/12/2026 12:48:44",
+          "gherkin": "@package:fhir.tx.support.r4\nScenario: tx-support-cs-lookup The tx.support designation-usage code system is served\n  When Client looks up a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"system\", \"valueUri\": \"http://fhir.org/packages/fhir.tx.support/CodeSystem/designation-usage\" },\n        { \"name\": \"code\", \"valueCode\": \"display\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'display').value = 'Display'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$lookup",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'display').value = 'Display'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'display').value = 'Display'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:42] INFO  - Starting session",
+            "[2026-12-21 12:48:43] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/tx-support-cs-lookup-the-tx-support-designation-usage-code-system-is-served.xml"
+        },
+        {
+          "id": "formatcode-vs-validate-a-code-is-valid-in-the-ihe-format-code-value-set",
+          "name": "formatcode-vs-validate A code is valid in the IHE format code value set",
+          "session": "ba2fa990-5d16-401c-b1f9-ba7bce7b5ac0",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:45",
+          "endTime": "21/12/2026 12:48:46",
+          "gherkin": "@package:ihe.formatcode.fhir\nScenario: formatcode-vs-validate A code is valid in the IHE format code value set\n  When Client validates a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://ihe.net/fhir/ihe.formatcode.fhir/ValueSet/formatcode\" },\n        { \"name\": \"system\", \"valueUri\": \"http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode\" },\n        { \"name\": \"code\", \"valueCode\": \"urn:ihe:pcc\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /ValueSet/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:44] INFO  - Starting session",
+            "[2026-12-21 12:48:45] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/formatcode-vs-validate-a-code-is-valid-in-the-ihe-format-code-value-set.xml"
+        },
+        {
+          "id": "dicom-cs-lookup-the-dicom-code-system-from-fhir-dicom-is-served",
+          "name": "dicom-cs-lookup The DICOM code system from fhir.dicom is served",
+          "session": "20a52dbc-f5d7-4f14-ae78-c917cd6f32f6",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:47",
+          "endTime": "21/12/2026 12:48:48",
+          "gherkin": "# The package version is named: the server also holds a DCM code system of\n# version 01, which it uses when no version is given, and ANN is not in it.\n# This test needs updating when a new fhir.dicom version is loaded (#14).\n@package:fhir.dicom\nScenario: dicom-cs-lookup The DICOM code system from fhir.dicom is served\n  When Client looks up a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"system\", \"valueUri\": \"http://dicom.nema.org/resources/ontology/DCM\" },\n        { \"name\": \"version\", \"valueString\": \"2025.3.20250714\" },\n        { \"name\": \"code\", \"valueCode\": \"ANN\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'display').value = 'Annotation'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$lookup",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'display').value = 'Annotation'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'display').value = 'Annotation'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:47] INFO  - Starting session",
+            "[2026-12-21 12:48:48] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/dicom-cs-lookup-the-dicom-code-system-from-fhir-dicom-is-served.xml"
+        }
+      ],
+      "id": "unversioned-support-packages-are-served"
+    },
+    {
+      "feature": "hl7.eu.terminology.common.feature",
+      "name": "Package hl7.eu.terminology.common#0.4.0 is served",
+      "tags": [
+        "library:npm:hl7.eu.terminology.common#0.4.0"
+      ],
+      "cases": [
+        {
+          "id": "eu-common-cs-lookup-the-eu-edqm-code-system-of-2026-10-13-is-served",
+          "name": "eu-common-cs-lookup The EU EDQM code system of 2026-10-13 is served",
+          "session": "f41a3608-f405-437a-b4e0-acc8a97a7560",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:49",
+          "endTime": "21/12/2026 12:48:50",
+          "gherkin": "# The EDQM code system carries its own edition (^version in edqm.fsh), not\n# the package version; the value set below checks the package version.\nScenario: eu-common-cs-lookup The EU EDQM code system of 2026-10-13 is served\n  When Client looks up a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"system\", \"valueUri\": \"http://hl7europe.org/fhir/terminology/common/CodeSystem/edqm\" },\n        { \"name\": \"version\", \"valueString\": \"2026-10-13\" },\n        { \"name\": \"code\", \"valueCode\": \"SOM\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'display').value = 'state of matter'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$lookup",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'display').value = 'state of matter'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'display').value = 'state of matter'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:49] INFO  - Starting session",
+            "[2026-12-21 12:48:50] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/eu-common-cs-lookup-the-eu-edqm-code-system-of-2026-10-13-is-served.xml"
+        },
+        {
+          "id": "eu-common-vs-validate-a-code-is-valid-in-an-eu-laboratory-value-set-of-the-package-version",
+          "name": "eu-common-vs-validate A code is valid in an EU laboratory value set of the package version",
+          "session": "e5fd047f-adf3-4ef6-acee-42728b4345e1",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:51",
+          "endTime": "21/12/2026 12:48:52",
+          "gherkin": "Scenario: eu-common-vs-validate A code is valid in an EU laboratory value set of the package version\n  When Client validates a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://hl7europe.org/fhir/terminology/common/ValueSet/lab-reportType-eu-lab\" },\n        { \"name\": \"valueSetVersion\", \"valueString\": \"0.4.0\" },\n        { \"name\": \"system\", \"valueUri\": \"http://loinc.org\" },\n        { \"name\": \"code\", \"valueCode\": \"11502-2\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /ValueSet/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:51] INFO  - Starting session",
+            "[2026-12-21 12:48:52] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/eu-common-vs-validate-a-code-is-valid-in-an-eu-laboratory-value-set-of-the-package-version.xml"
+        }
+      ],
+      "id": "package-hl7-eu-terminology-common"
+    },
+    {
+      "feature": "hl7.eu.terminology.ehdsi.feature",
+      "name": "Package hl7.eu.terminology.ehdsi#0.2.0 is served",
+      "tags": [
+        "library:npm:hl7.eu.terminology.ehdsi#0.2.0"
+      ],
+      "cases": [
+        {
+          "id": "ehdsi-cs-lookup-the-ehdsi-edqm-code-system-is-the-package-version",
+          "name": "ehdsi-cs-lookup The eHDSI EDQM code system is the package version",
+          "session": "405e0ecb-1105-4a51-b77e-f6651cf4d142",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:54",
+          "endTime": "21/12/2026 12:48:55",
+          "gherkin": "Scenario: ehdsi-cs-lookup The eHDSI EDQM code system is the package version\n  When Client looks up a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"system\", \"valueUri\": \"http://hl7europe.org/fhir/terminology/ehdsi/CodeSystem/edqm-all\" },\n        { \"name\": \"version\", \"valueString\": \"0.2.0\" },\n        { \"name\": \"code\", \"valueCode\": \"domain\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'display').value = 'Domain'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$lookup",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'display').value = 'Domain'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'display').value = 'Domain'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:53] INFO  - Starting session",
+            "[2026-12-21 12:48:54] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/ehdsi-cs-lookup-the-ehdsi-edqm-code-system-is-the-package-version.xml"
+        },
+        {
+          "id": "ehdsi-vs-validate-a-code-is-valid-in-an-ehdsi-value-set-of-the-package-version",
+          "name": "ehdsi-vs-validate A code is valid in an eHDSI value set of the package version",
+          "session": "dc7848b7-c377-4d56-9df8-5622e32ff89c",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:56",
+          "endTime": "21/12/2026 12:48:57",
+          "gherkin": "Scenario: ehdsi-vs-validate A code is valid in an eHDSI value set of the package version\n  When Client validates a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://terminology.ehdsi.eu/ValueSet/eHDSIAllergyCertainty\" },\n        { \"name\": \"valueSetVersion\", \"valueString\": \"0.2.0\" },\n        { \"name\": \"system\", \"valueUri\": \"http://terminology.hl7.org/CodeSystem/allergyintolerance-verification\" },\n        { \"name\": \"code\", \"valueCode\": \"unconfirmed\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /ValueSet/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:55] INFO  - Starting session",
+            "[2026-12-21 12:48:56] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/ehdsi-vs-validate-a-code-is-valid-in-an-ehdsi-value-set-of-the-package-version.xml"
+        },
+        {
+          "id": "ehdsi-vs-expand-the-ehdsi-value-set-expands-to-the-package-version",
+          "name": "ehdsi-vs-expand The eHDSI value set expands to the package version",
+          "session": "d2a49e37-5b0d-4a97-9f48-2688105a99e6",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:48:58",
+          "endTime": "21/12/2026 12:48:59",
+          "gherkin": "Scenario: ehdsi-vs-expand The eHDSI value set expands to the package version\n  When Client expands on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://terminology.ehdsi.eu/ValueSet/eHDSIAllergyCertainty\" },\n        { \"name\": \"valueSetVersion\", \"valueString\": \"0.2.0\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"version = '0.2.0' and expansion.contains.where(code = 'unconfirmed').exists()\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /ValueSet/$expand",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: version = '0.2.0' and expansion.contains.where(code = 'unconfirmed').exists()",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies version = '0.2.0' and expansion.contains.where(code = 'unconfirmed').exists()",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:48:57] INFO  - Starting session",
+            "[2026-12-21 12:48:58] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/ehdsi-vs-expand-the-ehdsi-value-set-expands-to-the-package-version.xml"
+        }
+      ],
+      "id": "package-hl7-eu-terminology-ehdsi"
+    },
+    {
+      "feature": "hl7.fhir.uv.ips.feature",
+      "name": "Packages hl7.fhir.uv.ips#2.0.0 and #1.1.0 are both served",
+      "tags": [
+        "library:npm:hl7.fhir.uv.ips#2.0.0",
+        "library:npm:hl7.fhir.uv.ips#1.1.0"
+      ],
+      "cases": [
+        {
+          "id": "ips-2-vs-validate-a-code-is-valid-in-an-ips-2-0-0-value-set",
+          "name": "ips-2-vs-validate A code is valid in an IPS 2.0.0 value set",
+          "session": "feb4eb65-79bd-4247-915a-7ef7fc109110",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:49:00",
+          "endTime": "21/12/2026 12:49:01",
+          "gherkin": "Scenario: ips-2-vs-validate A code is valid in an IPS 2.0.0 value set\n  When Client validates a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://hl7.org/fhir/uv/ips/ValueSet/problem-type-loinc\" },\n        { \"name\": \"valueSetVersion\", \"valueString\": \"2.0.0\" },\n        { \"name\": \"system\", \"valueUri\": \"http://loinc.org\" },\n        { \"name\": \"code\", \"valueCode\": \"75326-9\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /ValueSet/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:49:00] INFO  - Starting session",
+            "[2026-12-21 12:49:01] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/ips-2-vs-validate-a-code-is-valid-in-an-ips-2-0-0-value-set.xml"
+        },
+        {
+          "id": "ips-1-cs-lookup-the-ips-1-1-0-absent-unknown-code-system-is-served",
+          "name": "ips-1-cs-lookup The IPS 1.1.0 absent-unknown code system is served",
+          "session": "f4e24499-6705-4480-9810-214cf0ac66c4",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:49:02",
+          "endTime": "21/12/2026 12:49:04",
+          "gherkin": "Scenario: ips-1-cs-lookup The IPS 1.1.0 absent-unknown code system is served\n  When Client looks up a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"system\", \"valueUri\": \"http://hl7.org/fhir/uv/ips/CodeSystem/absent-unknown-uv-ips\" },\n        { \"name\": \"version\", \"valueString\": \"1.1.0\" },\n        { \"name\": \"code\", \"valueCode\": \"no-allergy-info\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'version').value = '1.1.0'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$lookup",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'version').value = '1.1.0'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'version').value = '1.1.0'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:49:02] INFO  - Starting session",
+            "[2026-12-21 12:49:03] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/ips-1-cs-lookup-the-ips-1-1-0-absent-unknown-code-system-is-served.xml"
+        },
+        {
+          "id": "ips-1-vs-validate-a-code-is-valid-in-an-ips-1-1-0-value-set",
+          "name": "ips-1-vs-validate A code is valid in an IPS 1.1.0 value set",
+          "session": "297c1a74-cb06-41c1-b8b8-036c2d247361",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:49:04",
+          "endTime": "21/12/2026 12:49:05",
+          "gherkin": "Scenario: ips-1-vs-validate A code is valid in an IPS 1.1.0 value set\n  When Client validates a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://hl7.org/fhir/uv/ips/ValueSet/absent-or-unknown-allergies-uv-ips\" },\n        { \"name\": \"valueSetVersion\", \"valueString\": \"1.1.0\" },\n        { \"name\": \"system\", \"valueUri\": \"http://hl7.org/fhir/uv/ips/CodeSystem/absent-unknown-uv-ips\" },\n        { \"name\": \"code\", \"valueCode\": \"no-allergy-info\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /ValueSet/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:49:04] INFO  - Starting session",
+            "[2026-12-21 12:49:05] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/ips-1-vs-validate-a-code-is-valid-in-an-ips-1-1-0-value-set.xml"
+        }
+      ],
+      "id": "packages-hl7-fhir-uv-ips"
+    },
+    {
+      "feature": "server-r5.feature",
+      "name": "The R5 endpoint serves the same server and content",
+      "tags": [
+        "server"
+      ],
+      "cases": [
+        {
+          "id": "r5-server-software-the-r5-capability-statement-names-the-deployed-fhirsmith-release",
+          "name": "r5-server-software The R5 capability statement names the deployed FHIRsmith release",
+          "session": "26f7cf91-9cb4-4c0e-aa0a-1ff327a52e64",
+          "result": "FAILURE",
+          "message": "Test case failed. Check step reports and logs.",
+          "startTime": "21/12/2026 12:49:07",
+          "endTime": "21/12/2026 12:49:08",
+          "gherkin": "Scenario: r5-server-software The R5 capability statement names the deployed FHIRsmith release\n  When Client reads the capability statement of TxServer as $caps\n  Then $response.status should be 200\n  And $caps should satisfy \"software.name = 'FHIRsmith' and software.version = '0.18.0' and fhirVersion = '5.0.0'\"",
+          "steps": [
+            {
+              "id": "1",
+              "description": "Step 1: GET /metadata",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "2",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "4",
+              "description": "Step 3: FHIRPath assertion: software.name = 'FHIRsmith' and software.version = '0.18.0' and fhirVersion = '5.0.0'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "6",
+              "description": "Step 4: $caps satisfies software.name = 'FHIRsmith' and software.version = '0.18.0' and fhirVersion = '5.0.0'",
+              "result": "FAILURE",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:49:06] INFO  - Starting session",
+            "[2026-12-21 12:49:07] INFO  - Session finished with result [ERROR]"
+          ],
+          "report": "reports/r5-server-software-the-r5-capability-statement-names-the-deployed-fhirsmith-release.xml"
+        },
+        {
+          "id": "r5-loinc-loinc-is-served-at-the-r5-endpoint",
+          "name": "r5-loinc LOINC is served at the R5 endpoint",
+          "session": "c85306ab-b61f-4a6d-a198-2de9f2ab3e52",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:49:09",
+          "endTime": "21/12/2026 12:49:10",
+          "gherkin": "Scenario: r5-loinc LOINC is served at the R5 endpoint\n  When Client looks up a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"system\", \"valueUri\": \"http://loinc.org\" },\n        { \"name\": \"code\", \"valueCode\": \"8867-4\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'version').value = '2.81'\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /CodeSystem/$lookup",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'version').value = '2.81'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'version').value = '2.81'",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:49:08] INFO  - Starting session",
+            "[2026-12-21 12:49:09] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/r5-loinc-loinc-is-served-at-the-r5-endpoint.xml"
+        },
+        {
+          "id": "r5-ehdsi-vs-validate-an-ehdsi-value-set-is-served-at-the-r5-endpoint",
+          "name": "r5-ehdsi-vs-validate An eHDSI value set is served at the R5 endpoint",
+          "session": "41297aa0-5afc-4e29-a46d-fb78dbc66b8f",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:49:11",
+          "endTime": "21/12/2026 12:49:12",
+          "gherkin": "Scenario: r5-ehdsi-vs-validate An eHDSI value set is served at the R5 endpoint\n  When Client validates a code on TxServer with:\n    \"\"\"\n    { \"resourceType\": \"Parameters\", \"parameter\": [\n        { \"name\": \"url\", \"valueUri\": \"http://terminology.ehdsi.eu/ValueSet/eHDSIAllergyCertainty\" },\n        { \"name\": \"valueSetVersion\", \"valueString\": \"0.2.0\" },\n        { \"name\": \"system\", \"valueUri\": \"http://terminology.hl7.org/CodeSystem/allergyintolerance-verification\" },\n        { \"name\": \"code\", \"valueCode\": \"unconfirmed\" } ] }\n    \"\"\"\n  Then $response.status should be 200\n  And $response should satisfy \"parameter.where(name = 'result').value = true\"",
+          "steps": [
+            {
+              "id": "2",
+              "description": "Step 1: POST /ValueSet/$validate-code",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "3",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "5",
+              "description": "Step 3: FHIRPath assertion: parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "7",
+              "description": "Step 4: $response satisfies parameter.where(name = 'result').value = true",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:49:10] INFO  - Starting session",
+            "[2026-12-21 12:49:11] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/r5-ehdsi-vs-validate-an-ehdsi-value-set-is-served-at-the-r5-endpoint.xml"
+        }
+      ],
+      "id": "the-r5-endpoint-serves-the-same-server-and-content"
+    },
+    {
+      "feature": "server.feature",
+      "name": "The server runs the expected FHIRsmith release",
+      "tags": [
+        "server"
+      ],
+      "cases": [
+        {
+          "id": "server-software-the-capability-statement-names-the-deployed-fhirsmith-release",
+          "name": "server-software The capability statement names the deployed FHIRsmith release",
+          "session": "792fc540-39e0-4e33-8132-fdec22562a18",
+          "result": "FAILURE",
+          "message": "Test case failed. Check step reports and logs.",
+          "startTime": "21/12/2026 12:49:13",
+          "endTime": "21/12/2026 12:49:14",
+          "gherkin": "Scenario: server-software The capability statement names the deployed FHIRsmith release\n  When Client reads the capability statement of TxServer as $caps\n  Then $response.status should be 200\n  And $caps should satisfy \"software.name = 'FHIRsmith' and software.version = '0.18.0' and fhirVersion = '4.0.1'\"",
+          "steps": [
+            {
+              "id": "1",
+              "description": "Step 1: GET /metadata",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "2",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "4",
+              "description": "Step 3: FHIRPath assertion: software.name = 'FHIRsmith' and software.version = '0.18.0' and fhirVersion = '4.0.1'",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "6",
+              "description": "Step 4: $caps satisfies software.name = 'FHIRsmith' and software.version = '0.18.0' and fhirVersion = '4.0.1'",
+              "result": "FAILURE",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:49:12] INFO  - Starting session",
+            "[2026-12-21 12:49:13] INFO  - Session finished with result [ERROR]"
+          ],
+          "report": "reports/server-software-the-capability-statement-names-the-deployed-fhirsmith-release.xml"
+        },
+        {
+          "id": "server-terminology-capabilities-the-terminology-capabilities-are-served",
+          "name": "server-terminology-capabilities The terminology capabilities are served",
+          "session": "c7b2c32b-d859-4fb3-a58c-2d450b3dd752",
+          "result": "SUCCESS",
+          "message": "Test case completed successfully.",
+          "startTime": "21/12/2026 12:49:15",
+          "endTime": "21/12/2026 12:49:17",
+          "gherkin": "Scenario: server-terminology-capabilities The terminology capabilities are served\n  When Client reads the terminology capabilities of TxServer as $tcaps\n  Then $response.status should be 200\n  And $tcaps should satisfy \"codeSystem.where(uri = 'http://loinc.org').exists()\"",
+          "steps": [
+            {
+              "id": "1",
+              "description": "Step 1: GET /metadata?mode=terminology",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "2",
+              "description": "Step 2: Response status is 200",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "4",
+              "description": "Step 3: FHIRPath assertion: codeSystem.where(uri = 'http://loinc.org').exists()",
+              "result": "SUCCESS",
+              "errors": []
+            },
+            {
+              "id": "6",
+              "description": "Step 4: $tcaps satisfies codeSystem.where(uri = 'http://loinc.org').exists()",
+              "result": "SUCCESS",
+              "errors": []
+            }
+          ],
+          "logs": [
+            "[2026-12-21 12:49:14] INFO  - Starting session",
+            "[2026-12-21 12:49:16] INFO  - Session finished with result [COMPLETED]"
+          ],
+          "report": "reports/server-terminology-capabilities-the-terminology-capabilities-are-served.xml"
+        }
+      ],
+      "id": "the-server-runs-the-expected-fhirsmith-release"
+    }
+  ]
+}
